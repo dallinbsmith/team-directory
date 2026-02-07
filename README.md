@@ -1,103 +1,106 @@
-# Tava Health – Full-Stack Engineer Technical Assessment
+# Team Directory
 
-Welcome! This take-home technical assessment is designed to simulate a real-world feature you might tackle at Tava Health. We want to see how you approach full-stack development, architecture, and usability. The exercise is intentionally open-ended to let your strengths shine.
+A full-stack employee management application built with React and Express.
 
----
+## Features
 
-## 🧠 The Task
+- **Employee List** - View all employees with search, department filtering, and status filtering
+- **Create/Edit/Delete** - Full CRUD operations for employee records
+- **Avatar Upload** - Drag-and-drop image upload support
+- **Department Grouping** - Organize employees by department
+- **Grid/List Views** - Toggle between view modes
+- **Sorting & Pagination** - Sort by name, email, department, start date, or status
+- **Filter Chips** - Visual indicators for active filters
+- **Responsive Design** - Works on mobile, tablet, and desktop
 
-You're building an **Employee Management Tool** with the following features:
+## Tech Stack
 
-### 1. Employee List
+**Frontend:**
+- React 19 + TypeScript
+- React Router 7
+- TanStack React Query
+- Tailwind CSS
+- Zod validation
+- Vite
 
-- Fetch and display a list of employees.
-- Group employees by department.
-- Include a search input to filter employees by name or other fields.
-- If a department has no matching employees, omit it from the view.
-- Include basic navigation and hover styling.
+**Backend:**
+- Node.js + Express
+- File-based JSON storage
+- Multer for file uploads
 
-### 2. Employee Edit
+**Testing:**
+- Vitest
+- React Testing Library
 
-- Clicking an employee should route to an edit form.
-- The form should allow editing employee details.
-- Persist updates through your API.
+## Getting Started
 
-### 3. Employee Create
+### Prerequisites
 
-- Ability to route to a new page with a create form.
-- Make sure basic form validation and error handling works.
-- The user should be redirected to the list view after successful creation.
+- Node.js 18+
+- npm
 
-### 4. Employee Delete
-
-- Clicking on a button or icon on each employee will call the delete endoint,
-- The employee list should update after successful delete.
-
----
-
-## 🧱 What You Need to Do
-
-- Build your **own API** (REST, GraphQL, or other), feel free to use the `src/api/data.json` as a starting point for the initial data and structure and make sure it runs with the provided server script: `npm run server`.
-
-- You may use in-memory data, file-based persistence, or any lightweight DB.
-
-- Routes to implement:
-  - `GET /employees` (get all employees)
-  - `POST /employees/new` (create a new employee)
-  - `PUT /employees/:id` (edit an employee)
-  - `DELETE /employees/:id` (remove an employee)
-
-- Build all the necessary UI to support your API endpoints.
-
-- This is a full-stack challenge, make sure to showcase your skills across the stack.
-
-- Feel free to add any packages/libs/frameworks to get the job done.
-
----
-
-## 🚀 Getting Started
-
-1. Download this repo as a zip file. Please do not fork or create pull requests for this repo.
-
-2. Install dependencies:
+### Installation
 
 ```bash
 npm install
 ```
 
-3. Run the frontend:
+### Development
+
+Start both the frontend and backend:
 
 ```bash
 npm run dev
 ```
 
-4. Build out the server and run it with the provided stubbed command in `package.json`
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:3001
+
+### Running Tests
 
 ```bash
-npm run server
+npm test
 ```
 
----
+## API Endpoints
 
-## ✨ Bonus Ideas (Optional)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /employees | List employees (supports filtering, sorting, pagination) |
+| GET | /employees/:id | Get single employee |
+| POST | /employees | Create employee |
+| PUT | /employees/:id | Update employee |
+| DELETE | /employees/:id | Delete employee |
+| GET | /departments | List all departments |
+| POST | /upload | Upload avatar image |
 
-- Add sorting, multi-field filtering
-- Add loading, error and info features
-- Make it responsive
-- Add unit or integration tests
-- Add the ability to upload a picture for an employee
-- Add pagination and enough data for pagination to work properly
-- Get creative and show the team your skills!
+### Query Parameters for GET /employees
 
----
+- `search` - Filter by name or email
+- `department` - Filter by department
+- `status` - Filter by active/inactive
+- `sort` - Sort field (firstName, lastName, email, department, dateStarted, status)
+- `order` - Sort order (asc, desc)
+- `page` - Page number
+- `limit` - Items per page (6, 9, 12, 24)
 
-## 📝 Submission Instructions
+## Project Structure
 
-1. Add notes in a `notes.md` file explaining your thought process, tradeoffs, or areas you'd expand with more time.
-2. Once finished, email a zip file of your solution to the Engineering Leader you’re working with. Please do not post your code solution online or try to create a PR with your solution in the public repo.
-3. Optional - Include a working demo URL if hosted (Netlify, Vercel, etc).
-
----
-
-Thanks again for taking the time — we're excited to see what you build!
-# team-directory
+```
+src/
+├── features/
+│   └── employees/        # Employee-related components and logic
+│       ├── components/   # UI components
+│       ├── hooks/        # Custom hooks
+│       └── pages/        # Route pages
+├── shared/
+│   ├── api/              # API client
+│   ├── components/       # Reusable components
+│   ├── hooks/            # Shared hooks
+│   ├── types/            # TypeScript types
+│   └── utils/            # Utility functions
+server/
+├── index.ts              # Express server
+├── data.json             # Employee data storage
+└── uploads/              # Avatar uploads directory
+```
